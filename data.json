@@ -1166,7 +1166,7 @@
     },
     {
       "type": "game",
-      "published": true,
+      "published": false,
       "featured": false,
       "tags": [],
       "platforms": [],
@@ -1195,11 +1195,11 @@
       "otherUrl": "",
       "order": 0,
       "createdAt": "2026-12-26T05:47:24.284Z",
-      "updatedAt": "2026-12-26T05:53:01.086Z",
+      "updatedAt": "2026-12-26T05:53:27.841Z",
       "slug": "sparksmith-particle-effect-creator-and-manager",
       "cover": "uploads/images/1798264381086-8es8z-cover-1950x1300.webp",
       "icon": "uploads/images/1798264381086-h4g6i-icon-160x160.png"
     }
   ],
-  "updatedAt": "2026-12-26T05:53:02.826Z"
+  "updatedAt": "2026-12-26T05:53:28.470Z"
 }
