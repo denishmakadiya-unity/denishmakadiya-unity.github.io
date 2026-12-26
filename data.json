@@ -1166,7 +1166,7 @@
     },
     {
       "type": "asset",
-      "published": false,
+      "published": true,
       "featured": false,
       "tags": [],
       "platforms": [],
@@ -1211,5 +1211,5 @@
       "icon": "uploads/images/1798264381086-h4g6i-icon-160x160.png"
     }
   ],
-  "updatedAt": "2026-12-26T05:57:38.102Z"
+  "updatedAt": "2026-12-26T06:03:08.439Z"
 }
