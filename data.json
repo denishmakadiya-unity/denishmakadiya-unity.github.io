@@ -1165,7 +1165,7 @@
       "slug": "vrx-optimizer-vr-comfort-performance-qa"
     },
     {
-      "type": "game",
+      "type": "asset",
       "published": false,
       "featured": false,
       "tags": [],
@@ -1205,11 +1205,11 @@
       "otherUrl": "",
       "order": 0,
       "createdAt": "2026-12-26T05:47:24.284Z",
-      "updatedAt": "2026-12-26T05:54:39.947Z",
+      "updatedAt": "2026-12-26T05:56:11.870Z",
       "slug": "sparksmith-particle-effect-creator-and-manager",
       "cover": "uploads/images/1798264381086-8es8z-cover-1950x1300.webp",
       "icon": "uploads/images/1798264381086-h4g6i-icon-160x160.png"
     }
   ],
-  "updatedAt": "2026-12-26T05:54:40.782Z"
+  "updatedAt": "2026-12-26T05:56:12.690Z"
 }
