@@ -6,9 +6,15 @@
     "name": "PBKDF2",
     "hash": "SHA-256",
     "iter": 600000,
-    "salt": "R94oOpPE8ukJvHDvjAAvgA=="
+    "salt": "Wjto59Anx45wal6gtZ1kLw=="
   },
-  "iv": "vBSX2U5FHzVtjFV3",
-  "data": "mWc83Y6wVcbW4fymBfeZhbJuagjXo7k6itIfYmNAc6/5lo2Jh64LIQqdPGuzH4QElFgrsFJ7bf7gTSnk4K/trxEagKoOO8CXYnz4YnG5IDYqcwLeYSGgDQza/bZtMElc8VS6J9RH3KAejaS3wKbRyNuqzZEreFe0XFe0GNwqNeoJ9dJ1",
-  "updatedAt": "2026-11-13T17:17:44.965Z"
+  "iv": "twWuCz7QvNJC4g6W",
+  "data": "fKCJO5xlvLmxLnuTl8b7/MCqzPyAIHlyRyU26UawIyC4ddQXU2RVSHIz3a9qRa7d2sxAmfjatJrtDrWR8mt1+6YzA0RNnNIzfMti+rRciLfKpMUt+NEHeQIp9g7ooZx1yRQqMdZHj3XjY51jmwDw6Iwf2j0Mr9Cexye12jFt4/mliqzdOsayODklI+5jv6QWbS4wvBEOKWdX+KEagUf15giIPRvKkFjYX/Y=",
+  "updatedAt": "2026-12-26T05:40:27.445Z",
+  "recovery": {
+    "salt": "5jeh7U1DgeUXF7WBiYfjIg==",
+    "iter": 200000,
+    "iv": "oxuQBkj39YPT5vF/",
+    "data": "9SCy+e5VpaFVbm7IStwld6u/pG4pYdNq3osiy6YQUQIXW7936KIZ1TSt1hJz8K6qdVKABdAYb+JRkPpSDgpO7mXKCbiZgZkD54AUxxZQ6jPyK2QYJWUFk4JxSqnpa0qPXLHTgdIkPvURD943aJDXxktB8JlW3vZX7r3HKiviS+JJCx4Tuwtgt+ASbYRoQM5TXmDpVbcf66cdrtgFBD/fBshgQzmD2F/lZC4="
+  }
 }
