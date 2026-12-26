@@ -1176,12 +1176,18 @@
       "shortDescription": "",
       "description": "✨ SparkSmith is a Unity editor tool for making particle effects, complete skills and gun effects. You do not need to know the Particle System first.\n\n🎨 CREATOR\nPick a start, move a few sliders and choose from six variations. Create Prefab saves a normal Unity prefab that you can open and change again. Advanced mode shows every layer.\n\n🔥 SKILL BUILDER\nCombine a charge, a projectile and an impact on a timeline. Drag the bars to change the timing and save the skill as one prefab.\n\n💥 WEAPONS\nEffects for ten kinds of gun: pistol, SMG, assault rifle, shotgun, sniper rifle, minigun, grenade launcher, rocket launcher, flamethrower and plasma gun. Drop in your gun model and SparkSmith finds the end of the barrel.\n\n🧙 SMART SETUP\nReads animation clips and colliders and suggests effects for hits, attacks, footsteps and more.\n\n🌈 STYLE\nChange the look of every styled effect from one Style Profile.\n\n🚀 BUDGET DIRECTOR\nReduces decorative effects first when the game is over its limits.\n\n📦 WHAT YOU GET\n✅ 50 effect prefabs with editable recipes\n✅ 6 complete skills\n✅ 10 gun profiles\n✅ 3 styles and 3 device profiles\n✅ 23 textures and 17 sounds\n✅ Demo scene, PDF guide and full C# source code\n\n⚙️ REQUIREMENTS\n🔹 Unity 6.3 or newer\n🔹 Universal Render Pipeline (URP)\n🔹 Built-in Render Pipeline, HDRP and Visual Effect Graph are not supported\n🔹 Gun and character models are not included\n\n⏱️ CHAPTERS\n0:00 Make a particle prefab\n0:21 Build a skill\n0:36 Set up a gun\n0:46 Skills and guns in the demo\n1:09 Styles and particle budget\n\n🛒 Coming soon to the Unity Asset Store\n\n#Unity #VFX #GameDev",
       "docs": "",
-      "changelog": [],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "",
+          "notes": "🎉 Version 1.0: first release\n\n🎨 Creator: make particle prefabs in Easy mode with sliders and variations, or in Advanced mode with full layer control.\n🔥 Skill Builder: combine effects into a complete skill on a timeline and save it as one prefab.\n💥 Weapons: ten kinds of gun with their own flash, projectiles, sounds and impacts for six surfaces.\n✨ Content: 50 editable effects, 6 skills, 10 gun profiles, 3 styles and 3 device profiles.\n🧙 Smart Setup: suggests effects for the animation clips and colliders of a character or prop.\n🌈 Style: change the look of every styled effect from one Style Profile.\n🧰 More tools: Library, Bulk Edit, Import and Validate tabs.\n🚀 Runtime: automatic pooling, effects with sound, light and camera shake, and the Budget Director.\n📖 Help: demo scene, PDF guide and full C# source code."
+        }
+      ],
       "version": "",
       "unityVersion": "",
       "price": "",
       "genres": [],
-      "youtubeUrl": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r8utQa9fYH8",
       "downloadUrl": "",
       "playStoreUrl": "",
       "assetStoreUrl": "",
@@ -1189,9 +1195,11 @@
       "otherUrl": "",
       "order": 0,
       "createdAt": "2026-12-26T05:47:24.284Z",
-      "updatedAt": "2026-12-26T05:47:24.284Z",
-      "slug": "sparksmith-particle-effect-creator-and-manager"
+      "updatedAt": "2026-12-26T05:53:01.086Z",
+      "slug": "sparksmith-particle-effect-creator-and-manager",
+      "cover": "uploads/images/1798264381086-8es8z-cover-1950x1300.webp",
+      "icon": "uploads/images/1798264381086-h4g6i-icon-160x160.png"
     }
   ],
-  "updatedAt": "2026-12-26T05:47:25.129Z"
+  "updatedAt": "2026-12-26T05:53:02.826Z"
 }
