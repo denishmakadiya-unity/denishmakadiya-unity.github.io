@@ -404,3 +404,11 @@ input[type=date] { width: 100%; padding: 10px 13px; border: 1px solid var(--line
 .vbars div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
 .vbars i { width: 100%; max-width: 46px; min-height: 3px; background: linear-gradient(180deg, var(--lime), color-mix(in srgb, var(--lime) 35%, transparent)); clip-path: var(--cut); }
 .vbars b { font-family: var(--font-mono); font-size: 12px; } .vbars small { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+
+/* Login: back button, password eye */
+.back-login { width: 100%; justify-content: center; margin: 0 0 16px; border-color: var(--lime); color: var(--lime); }
+.back-login small { font-weight: 500; opacity: .75; text-transform: none; letter-spacing: 0; margin-left: 4px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 46px !important; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
+.pw-eye:hover { color: var(--text); } .pw-eye.on { color: var(--lime); }

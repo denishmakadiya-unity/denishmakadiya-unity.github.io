@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/admin.css?v=20261027a">
+  <link rel="stylesheet" href="css/admin.css?v=20261226a">
 </head>
 <body>
   <div class="fx-grid"></div><div class="fx-scan"></div>
@@ -30,10 +30,11 @@
         <label class="toggle" style="padding-top:0"><span><b>Keep me logged in</b><small>Only on your own computer</small></span><span class="switch"><input type="checkbox" id="remember"><span></span></span></label>
         <div class="error" id="loginError"></div>
         <button class="btn btn-primary" style="width:100%" type="submit">▶ Press start</button>
-        <button type="button" class="linkish" id="toSetup">Forgot password? Set up login again</button>
+        <button type="button" class="linkish" id="toSetup">Forgot password?</button>
       </form>
 
       <form class="login-box" id="setupForm" hidden>
+        <button type="button" class="btn back-login" id="toLogin" hidden>← Back to login <small>(I remember my password)</small></button>
         <h2 class="setup-h" id="setupTitle">First-time setup</h2>
         <p class="hint" id="setupIntro" style="margin:0 0 14px">Create your admin username and password. You need a GitHub access key <b>once</b> — it is locked with your password and you won't have to paste it again.</p>
         <a class="btn btn-sm key-btn" id="makeKey" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">① Get key from GitHub ↗</a>
@@ -48,7 +49,6 @@
           <input id="sPass2" type="password" autocomplete="new-password" required></div>
         <div class="error" id="setupError"></div>
         <button class="btn btn-primary" style="width:100%" type="submit">Save login &amp; start</button>
-        <button type="button" class="linkish" id="toLogin" hidden>← Back to login</button>
       </form>
       <div class="press">PLAYER 1 — LOG IN</div>
     </div>
@@ -94,10 +94,10 @@
   </div>
   <div class="toasts" id="toasts"></div>
 
-  <script src="js/gh.js?v=20261027a"></script>
-  <script src="js/vault.js?v=20261027a"></script>
-  <script src="js/vendor/jszip.min.js?v=20261027a"></script>
-  <script src="js/admin.js?v=20261027a"></script>
-  <script src="js/radar-admin.js?v=20261027a"></script>
+  <script src="js/gh.js?v=20261226a"></script>
+  <script src="js/vault.js?v=20261226a"></script>
+  <script src="js/vendor/jszip.min.js?v=20261226a"></script>
+  <script src="js/admin.js?v=20261226a"></script>
+  <script src="js/radar-admin.js?v=20261226a"></script>
 </body>
 </html>

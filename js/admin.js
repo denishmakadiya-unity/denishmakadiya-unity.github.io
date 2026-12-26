@@ -221,9 +221,21 @@ function setLoginMode(mode, msg = '') {
   $('#repoHint').textContent = `${CFG.owner}/${CFG.repo}`;
   const legacy = store.get('pv_token'); // people who logged in with a key before
   if (mode === 'setup' && legacy && !$('#sToken').value) $('#sToken').value = legacy;
-  setTimeout(() => (mode === 'login' ? $('#lUser') : ($('#sToken').value ? $('#sUser') : $('#sToken'))).focus(), 50);
+  if (mode === 'login' && !$('#lUser').value) $('#lUser').value = store.get('pv_last_user') || '';
+  setTimeout(() => (mode === 'login' ? ($('#lUser').value ? $('#lPass') : $('#lUser')) : ($('#sToken').value ? $('#sUser') : $('#sToken'))).focus(), 50);
 }
-$('#toSetup').onclick = () => setLoginMode('setup');
+/* Eye button on every password box: show / hide what you typed */
+$$('#loginView input[type=password]').forEach(inp => {
+  const wrap = document.createElement('div'); wrap.className = 'pw-wrap';
+  inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+  const eye = document.createElement('button'); eye.type = 'button'; eye.className = 'pw-eye'; eye.title = 'Show password'; eye.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  eye.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; eye.classList.toggle('on', show); eye.title = show ? 'Hide password' : 'Show password'; inp.focus(); };
+  wrap.appendChild(eye);
+});
+$('#toSetup').onclick = () => {
+  if (VAULT && !confirm('Reset your login?\n\nOnly do this if you forgot your password — you will need a new GitHub key once.')) return;
+  setLoginMode('setup');
+};
 $('#toLogin').onclick = () => setLoginMode('login');
 
 async function connect(token) {
@@ -259,6 +271,7 @@ $('#loginForm').addEventListener('submit', async e => {
     try { await connect(s.secrets.admin); }
     catch (err) { throw err.status === 401 ? new Error(expiredMsg) : err; }
     SESSION = s; Session.set(s, $('#remember').checked);
+    store.set('pv_last_user', s.user, true);
     store.del('pv_token'); store.del('pv_radar_token');
     $('#lPass').value = '';
     startApp();
