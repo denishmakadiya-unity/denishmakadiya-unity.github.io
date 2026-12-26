@@ -1163,7 +1163,35 @@
       "createdAt": "2026-10-30T15:53:35.345Z",
       "updatedAt": "2026-10-30T16:30:43.557Z",
       "slug": "vrx-optimizer-vr-comfort-performance-qa"
+    },
+    {
+      "type": "game",
+      "published": true,
+      "featured": false,
+      "tags": [],
+      "platforms": [],
+      "gallery": [],
+      "id": "12b6ae04-ca72-4e79-a35b-6e8ff3edb938",
+      "title": "SparkSmith - Particle Effect Creator and Manager",
+      "shortDescription": "",
+      "description": "✨ SparkSmith is a Unity editor tool for making particle effects, complete skills and gun effects. You do not need to know the Particle System first.\n\n🎨 CREATOR\nPick a start, move a few sliders and choose from six variations. Create Prefab saves a normal Unity prefab that you can open and change again. Advanced mode shows every layer.\n\n🔥 SKILL BUILDER\nCombine a charge, a projectile and an impact on a timeline. Drag the bars to change the timing and save the skill as one prefab.\n\n💥 WEAPONS\nEffects for ten kinds of gun: pistol, SMG, assault rifle, shotgun, sniper rifle, minigun, grenade launcher, rocket launcher, flamethrower and plasma gun. Drop in your gun model and SparkSmith finds the end of the barrel.\n\n🧙 SMART SETUP\nReads animation clips and colliders and suggests effects for hits, attacks, footsteps and more.\n\n🌈 STYLE\nChange the look of every styled effect from one Style Profile.\n\n🚀 BUDGET DIRECTOR\nReduces decorative effects first when the game is over its limits.\n\n📦 WHAT YOU GET\n✅ 50 effect prefabs with editable recipes\n✅ 6 complete skills\n✅ 10 gun profiles\n✅ 3 styles and 3 device profiles\n✅ 23 textures and 17 sounds\n✅ Demo scene, PDF guide and full C# source code\n\n⚙️ REQUIREMENTS\n🔹 Unity 6.3 or newer\n🔹 Universal Render Pipeline (URP)\n🔹 Built-in Render Pipeline, HDRP and Visual Effect Graph are not supported\n🔹 Gun and character models are not included\n\n⏱️ CHAPTERS\n0:00 Make a particle prefab\n0:21 Build a skill\n0:36 Set up a gun\n0:46 Skills and guns in the demo\n1:09 Styles and particle budget\n\n🛒 Coming soon to the Unity Asset Store\n\n#Unity #VFX #GameDev",
+      "docs": "",
+      "changelog": [],
+      "version": "",
+      "unityVersion": "",
+      "price": "",
+      "genres": [],
+      "youtubeUrl": "",
+      "downloadUrl": "",
+      "playStoreUrl": "",
+      "assetStoreUrl": "",
+      "githubUrl": "",
+      "otherUrl": "",
+      "order": 0,
+      "createdAt": "2026-12-26T05:47:24.284Z",
+      "updatedAt": "2026-12-26T05:47:24.284Z",
+      "slug": "sparksmith-particle-effect-creator-and-manager"
     }
   ],
-  "updatedAt": "2026-12-26T05:42:52.562Z"
+  "updatedAt": "2026-12-26T05:47:25.129Z"
 }
