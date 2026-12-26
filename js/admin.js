@@ -197,6 +197,7 @@ async function save(message, mutate, uploads = [], removes = []) {
 
 /* ---------- Auth: username + password (GitHub key is kept encrypted in admin-auth.json) ---------- */
 let SESSION = null;   // unlocked keys for this browser
+let FORCE_KEY = false; // reset with a GitHub key instead of the recovery code
 let VAULT = null;     // admin-auth.json (encrypted)
 
 async function showLogin(msg, mode) {
@@ -213,10 +214,14 @@ function setLoginMode(mode, msg = '') {
   $('#toLogin').hidden = !VAULT;
   $('#loginError').textContent = mode === 'login' ? msg : '';
   $('#setupError').textContent = mode === 'setup' ? msg : '';
-  $('#setupTitle').textContent = VAULT ? 'Reset login' : 'First-time setup';
-  $('#setupIntro').innerHTML = VAULT
-    ? 'Forgot your password? Paste a GitHub access key for this repo to prove it is you, then choose a new username and password. <i>A saved Job Radar key will need to be pasted again.</i>'
-    : 'Create your admin username and password. You need a GitHub access key <b>once</b> — it is locked with your password and you won\'t have to paste it again.';
+  const useCode = !!(VAULT && VAULT.recovery) && !FORCE_KEY;
+  $('#recoverBox').hidden = !useCode; $('#keyBox').hidden = useCode;
+  $('#setupTitle').textContent = VAULT ? 'Reset password' : 'First-time setup';
+  $('#setupIntro').innerHTML = useCode
+    ? 'Forgot your password? Enter your <b>recovery code</b> and choose a new username and password. No GitHub key needed.'
+    : VAULT
+      ? 'Forgot your password and have no recovery code? Paste a GitHub access key for this repo to prove it is you, then choose a new username and password. <i>A saved Job Radar key will need to be pasted again.</i>'
+      : 'Create your admin username and password. You need a GitHub access key <b>only this once</b> — it is locked inside your login and you won\'t see it again.';
   $('#makeKey').href = keyUrl('Portfolio admin', { contents: 'write', target_name: CFG.owner }, `Saves the portfolio website ${CFG.owner}/${CFG.repo} from the admin panel`);
   $('#repoHint').textContent = `${CFG.owner}/${CFG.repo}`;
   const legacy = store.get('pv_token'); // people who logged in with a key before
@@ -233,10 +238,11 @@ $$('#loginView input[type=password]').forEach(inp => {
   wrap.appendChild(eye);
 });
 $('#toSetup').onclick = () => {
-  if (VAULT && !confirm('Reset your login?\n\nOnly do this if you forgot your password — you will need a new GitHub key once.')) return;
-  setLoginMode('setup');
+  if (VAULT && !confirm('Forgot your password?\n\nYou can set a new one with your recovery code.')) return;
+  FORCE_KEY = false; setLoginMode('setup');
 };
-$('#toLogin').onclick = () => setLoginMode('login');
+$('#toLogin').onclick = () => { FORCE_KEY = false; setLoginMode('login'); };
+$('#noCode').onclick = () => { FORCE_KEY = true; setLoginMode('setup'); };
 
 async function connect(token) {
   GH = new GitHubRepo({ ...CFG, token, branch: CFG.branch || 'main' });
@@ -247,7 +253,7 @@ async function connect(token) {
     throw e;
   });
 }
-const expiredMsg = 'The GitHub key saved in your login has expired or was deleted. Click "Forgot password? Set up login again" and paste a new key.';
+const expiredMsg = 'The GitHub key saved in your login has expired or was deleted. Click "Forgot password?" → "I don\'t have the recovery code" and paste a new key once.';
 async function writeVault(file, message) {
   await GH.commit(message, [{ path: VAULT_PATH, base64: textToBase64(JSON.stringify(file, null, 2) + '\n') }]);
   VAULT = file;
@@ -281,23 +287,36 @@ $('#loginForm').addEventListener('submit', async e => {
 
 $('#setupForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const token = $('#sToken').value.trim(), user = $('#sUser').value.trim(), pass = $('#sPass').value;
+  let token = $('#sToken').value.trim();
+  const user = $('#sUser').value.trim(), pass = $('#sPass').value;
+  const useCode = !$('#recoverBox').hidden;
   const err = t => { $('#setupError').textContent = t; };
   err('');
+  if (!useCode && !token) return err('Paste the GitHub key (step ②).');
   if (normUser(user).length < 3) return err('Username must be at least 3 characters.');
   const pp = passwordProblem(pass); if (pp) return err(pp);
   if (pass !== $('#sPass2').value) return err('The two passwords are not the same.');
   const btn = e.target.querySelector('button[type=submit]');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
-    await connect(token);
-    const { file, session } = await vaultCreate(user, pass, { admin: token, radar: '' });
-    await writeVault(file, VAULT ? 'Admin: reset login' : 'Admin: set up username & password login');
+    let secrets;
+    if (useCode) {
+      secrets = await recoveryOpen(VAULT, $('#sCode').value); // the same keys, unlocked with the recovery code
+      token = secrets.admin;
+      try { await connect(token); } catch (ce) { if (ce.status === 401) throw new Error('The GitHub key saved in your login has expired. Click "I don\'t have the recovery code" and paste a new key once.'); throw ce; }
+    } else {
+      await connect(token);
+      secrets = { admin: token, radar: '', recovery: newRecoveryCode() };
+    }
+    const { file, session } = await vaultCreate(user, pass, secrets);
+    await writeVault(file, VAULT ? 'Admin: reset password' : 'Admin: set up username & password login');
     SESSION = session; Session.set(session, false);
     store.del('pv_token'); store.del('pv_radar_token');
-    ['sToken', 'sPass', 'sPass2'].forEach(id => ($('#' + id).value = ''));
+    ['sToken', 'sPass', 'sPass2', 'sCode'].forEach(id => ($('#' + id).value = ''));
+    FORCE_KEY = false;
     toast('Login saved ✓ — next time just use your username and password');
     startApp();
+    if (!useCode) showRecoveryCode(secrets.recovery, true);
   } catch (e2) {
     let m = e2.status === 401 ? 'This GitHub key is wrong or expired.' : e2.message;
     if (e2.status === 404 || e2.status === 403) {
@@ -327,6 +346,39 @@ function startApp() {
   route();
   migrateCategories();
   radarPeek();
+  ensureRecoveryCode();
+}
+
+/* Logins made before recovery codes existed get one on the next login */
+async function ensureRecoveryCode() {
+  if (!SESSION || !SESSION.secrets || SESSION.secrets.recovery) return;
+  const code = newRecoveryCode();
+  try { await updateSecrets(s => { s.recovery = code; }, 'Admin: add recovery code'); showRecoveryCode(code, true); } catch (_) {}
+}
+function showRecoveryCode(code, isNew) {
+  openModal('Your recovery code', `
+    <p style="margin:0 0 12px">If you ever forget your password, this code lets you set a new one — <b>no GitHub key needed</b>. Save it somewhere safe (phone notes, a notebook). It is shown only now.</p>
+    <div class="rcode" id="rcode">${esc(code)}</div>
+    <div class="modal-acts" style="justify-content:flex-start">
+      <button type="button" class="btn" id="rcCopy">Copy</button>
+      <button type="button" class="btn" id="rcDl">Download as file</button>
+    </div>
+    <label class="toggle"><span><b>I have saved my recovery code</b></span><span class="switch"><input type="checkbox" id="rcOk"><span></span></span></label>
+    <div class="modal-acts"><button type="button" class="btn btn-primary" id="rcDone" disabled>Done</button></div>`, () => {
+    $('#rcCopy').onclick = async () => { try { await navigator.clipboard.writeText(code); toast('Recovery code copied'); } catch (_) { toast('Select the code and press Ctrl+C'); } };
+    $('#rcDl').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([`Admin recovery code for ${location.origin}/admin.html\n\n${code}\n\nUse it on the login screen: Forgot password? → Recovery code.\n`], { type: 'text/plain' }));
+      a.download = 'admin-recovery-code.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    $('#rcOk').onchange = e => { $('#rcDone').disabled = !e.target.checked; };
+    $('#rcDone').onclick = closeModal;
+    if (isNew) { // must be saved: no closing by clicking outside or Esc
+      const x = $('#modalX'); if (x) x.hidden = true;
+      $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') e.stopImmediatePropagation(); }, true);
+      document.removeEventListener('keydown', modalKey);
+    }
+  });
 }
 
 /* One-time update: "Plugin" category was replaced by Application + Website */
@@ -1199,6 +1251,12 @@ function viewConfig(main) {
     </div>
     <button class="btn btn-primary" type="submit">${ico('save')} Change password</button>
   </form>
+  <div class="panel" style="max-width:640px">
+    <h2>Recovery code</h2>
+    <p class="hint" style="margin:0 0 14px">If you forget your password: login screen → <b>Forgot password?</b> → enter the recovery code → choose a new password. No GitHub key needed.
+      ${SESSION.secrets.recovery ? 'You have a recovery code. Lost it? Make a new one — the old one stops working.' : 'You don\'t have one yet.'}</p>
+    <button class="btn" type="button" id="newCode">${ico('save')} Make a new recovery code</button>
+  </div>
   <form class="panel" id="keyForm" style="max-width:640px">
     <h2>GitHub access key</h2>
     <p class="hint" style="margin:0 0 14px">Saving uses a GitHub key that is locked inside your login — you don't type it any more.
@@ -1229,6 +1287,13 @@ function viewConfig(main) {
   });
   $('#resetCfg').onclick = () => { store.del('pv_cfg'); location.reload(); };
   $('#forget').onclick = () => { Session.clear(); location.reload(); };
+  $('#newCode').onclick = async () => {
+    if (SESSION.secrets.recovery && !confirm('Make a new recovery code? The old code will stop working.')) return;
+    const code = newRecoveryCode();
+    loading(true, 'Saving', .6, 'New recovery code');
+    try { await updateSecrets(s => { s.recovery = code; }, 'Admin: new recovery code'); loading(false); showRecoveryCode(code, true); }
+    catch (err) { loading(false); toast(err.message, 'err'); }
+  };
   const checkPassword = async pass => {
     const file = await GH.readJson(VAULT_PATH).catch(() => VAULT);
     return vaultOpen(file, SESSION.user, pass);

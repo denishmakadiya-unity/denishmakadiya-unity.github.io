@@ -412,3 +412,5 @@ input[type=date] { width: 100%; padding: 10px 13px; border: 1px solid var(--line
 .pw-wrap input { padding-right: 46px !important; }
 .pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
 .pw-eye:hover { color: var(--text); } .pw-eye.on { color: var(--lime); }
+
+.rcode { font-family: var(--font-mono); font-size: 22px; letter-spacing: .08em; text-align: center; padding: 18px 12px; margin: 4px 0 6px; background: var(--bg); border: 1px dashed var(--lime); color: var(--lime); user-select: all; word-break: break-all; }

@@ -21,11 +21,42 @@ async function vaultDeriveKey(user, pass, salt, iter = VAULT_ITER) {
 async function vaultEncrypt(key, salt, iter, user, secrets) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(secrets)));
-  return {
+  const file = {
     v: 1, note: 'Encrypted admin login. Safe to keep in a public repo only with a strong password.',
     hint: normUser(user).slice(0, 1) + '•••', kdf: { name: 'PBKDF2', hash: 'SHA-256', iter, salt: b64(salt) },
     iv: b64(iv), data: b64(data), updatedAt: new Date().toISOString()
   };
+  if (secrets.recovery) file.recovery = await recoveryBlob(secrets.recovery, secrets);
+  return file;
+}
+
+/* ---------- Recovery code: reset a forgotten password WITHOUT a GitHub key ----------
+   A second locked copy of the same keys, opened by a long random code that you save once. */
+const RECOVERY_ITER = 200000;
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I
+function newRecoveryCode() {
+  const r = crypto.getRandomValues(new Uint8Array(20));
+  const s = [...r].map(x => CODE_CHARS[x % 32]).join('');
+  return s.match(/.{4}/g).join('-');
+}
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function codeKey(code, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('recovery\n' + normCode(code)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function recoveryBlob(code, secrets) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await codeKey(code, salt, RECOVERY_ITER);
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(secrets)));
+  return { salt: b64(salt), iter: RECOVERY_ITER, iv: b64(iv), data: b64(data) };
+}
+async function recoveryOpen(file, code) {
+  const r = file && file.recovery;
+  if (!r) throw new Error('This login has no recovery code yet.');
+  if (normCode(code).length !== 20) throw new Error('A recovery code has 20 letters and numbers, like ABCD-EFGH-JKLM-NPQR-STUV.');
+  const key = await codeKey(code, unb64(r.salt), r.iter || RECOVERY_ITER);
+  try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(r.iv) }, key, unb64(r.data)))); }
+  catch (_) { throw new Error('This recovery code is not right.'); }
 }
 /** Create a brand-new vault for this username/password */
 async function vaultCreate(user, pass, secrets) {
